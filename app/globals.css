@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Colors — source of truth mirrored from design_guidelines.json */
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f5f5f0;
+  --color-background-accent: #f5e642;
+  --color-text-primary: #0b3d3a;
+  --color-text-secondary: #1a1a1a;
+  --color-text-on-photo: #ffffff;
+  --color-text-highlight: #f5e642;
+  --color-brand-teal: #0b3d3a;
+  --color-brand-yellow: #f5e642;
+  --color-ui-grid-gap: #ffffff;
+  --color-ui-border: #e8e8e3;
+
+  /* Spacing */
+  --spacing-page-x: 12px;
+  --spacing-grid-gap: 2px;
+
+  /* Layout */
+  --layout-profile-max-width: 470px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --spacing-page-x: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --spacing-page-x: 24px;
+  }
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background-primary text-text-secondary font-headline;
+    margin: 0;
+    min-height: 100dvh;
+  }
+}
