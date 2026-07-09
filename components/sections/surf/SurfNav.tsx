@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SurfAnchorLink } from "@/components/sections/surf/SurfAnchorLink";
 import { SurfContent } from "@/components/sections/surf/SurfContent";
 import { site } from "@/lib/site";
 
@@ -11,7 +12,7 @@ const LINKS = [
   { href: "#book", label: "Book" },
 ] as const;
 
-/** Server Component — no hydration cost */
+/** Mostly server — only anchor clicks hydrate via SurfAnchorLink */
 export function SurfNav() {
   return (
     <header
@@ -41,14 +42,14 @@ export function SurfNav() {
           aria-label="Surf page"
         >
           {LINKS.map((link) => (
-            <a
+            <SurfAnchorLink
               key={link.href}
               href={link.href}
               data-testid={`surf-nav-${link.label.toLowerCase()}`}
               className="border-r border-surf-walnut/25 pr-3 font-display text-sm uppercase tracking-widest text-surf-walnut last:border-0 hover:text-surf-rust"
             >
               {link.label}
-            </a>
+            </SurfAnchorLink>
           ))}
         </nav>
 
@@ -65,13 +66,13 @@ export function SurfNav() {
               <ul className="flex flex-col">
                 {LINKS.map((link) => (
                   <li key={link.href}>
-                    <a
+                    <SurfAnchorLink
                       href={link.href}
                       data-testid={`surf-nav-mobile-${link.label.toLowerCase()}`}
                       className="block py-2.5 font-display text-sm uppercase tracking-widest text-surf-walnut"
                     >
                       {link.label}
-                    </a>
+                    </SurfAnchorLink>
                   </li>
                 ))}
               </ul>

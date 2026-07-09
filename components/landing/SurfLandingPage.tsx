@@ -16,11 +16,10 @@ import { SurfStatsMarquee } from "@/components/sections/surf/SurfStatsMarquee";
  */
 export function SurfLandingPage() {
   return (
-    <>
+    <div data-theme="surf-vintage" className="min-h-dvh">
       <SurfNav />
       <main
         data-testid="surf-landing-page"
-        data-theme="surf-vintage"
         className="kc-surf-vintage-grain overflow-x-hidden bg-surf-beige font-vintage text-surf-ink antialiased"
       >
         <SurfHero />
@@ -34,6 +33,6 @@ export function SurfLandingPage() {
         <SurfFaq />
         <SurfBookCta />
       </main>
-    </>
+    </div>
   );
 }

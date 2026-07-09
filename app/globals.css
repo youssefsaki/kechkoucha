@@ -88,6 +88,19 @@
   --color-ui-border: #c4b59a;
   font-family: var(--font-vintage-body), Georgia, serif;
   color: var(--color-surf-ink);
+  cursor: url("/cursors/vintage-arrow.svg?v=3") 4 2, auto;
+}
+
+/* Smooth in-page nav on /surf (hash links + fixed header offset) */
+html:has([data-theme="surf-vintage"]) {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has([data-theme="surf-vintage"]) {
+    scroll-behavior: auto;
+  }
 }
 
 /* Home page theme — same vintage zine language as /surf */
@@ -108,7 +121,12 @@
 [data-theme="home-vintage"] button,
 [data-theme="home-vintage"] [role="button"],
 [data-theme="home-vintage"] summary,
-[data-theme="home-vintage"] label[for] {
+[data-theme="home-vintage"] label[for],
+[data-theme="surf-vintage"] a,
+[data-theme="surf-vintage"] button,
+[data-theme="surf-vintage"] [role="button"],
+[data-theme="surf-vintage"] summary,
+[data-theme="surf-vintage"] label[for] {
   cursor: url("/cursors/vintage-pointer.svg?v=3") 4 2, pointer;
 }
 

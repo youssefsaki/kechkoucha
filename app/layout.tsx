@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bebas_Neue, DM_Sans, Libre_Baskerville } from "next/font/google";
 import localFont from "next/font/local";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { site } from "@/lib/site";
 
@@ -51,6 +52,7 @@ export default function RootLayout({
         className={`${dmSans.variable} ${bebasNeue.variable} ${libreBaskerville.variable} ${manicAlternates.variable} font-headline antialiased`}
       >
         {children}
+        <SpeedInsights />
       </body>
     </html>
   );
