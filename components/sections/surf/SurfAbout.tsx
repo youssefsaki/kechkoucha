@@ -1,5 +1,3 @@
-"use client";
-
 import {
   SurfBlendBlob,
   SurfBlendDisplayText,
@@ -11,20 +9,15 @@ import {
 import { SurfContent } from "@/components/sections/surf/SurfContent";
 import { SurfImg } from "@/components/sections/surf/SurfImg";
 import { SurfSectionHeader } from "@/components/sections/surf/SurfSectionHeader";
-import { useSurfReveal } from "@/hooks/use-surf-motion";
 import { surfAbout, surfImages } from "@/lib/surf-data";
 import { site } from "@/lib/site";
-import { useRef } from "react";
 import { SurfSection } from "./SurfSection";
 
 export function SurfAbout() {
-  const sectionRef = useRef<HTMLElement>(null);
-  useSurfReveal(sectionRef, "[data-about-block]");
 
   return (
     <SurfSection
       id="about"
-      ref={sectionRef}
       data-testid="surf-about"
       tone="beige"
       className="relative overflow-hidden font-vintage"

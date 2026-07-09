@@ -1,5 +1,3 @@
-"use client";
-
 import {
   SurfBlendGrid,
   SurfBlendNoise,
@@ -9,18 +7,13 @@ import {
 import { SurfContent } from "@/components/sections/surf/SurfContent";
 import { SurfImg } from "@/components/sections/surf/SurfImg";
 import { SurfSectionHeader } from "@/components/sections/surf/SurfSectionHeader";
-import { useSurfReveal } from "@/hooks/use-surf-motion";
 import { surfSpots } from "@/lib/surf-data";
-import { useRef } from "react";
 import { SurfSection } from "./SurfSection";
 
 export function SurfSpots() {
-  const sectionRef = useRef<HTMLElement>(null);
-  useSurfReveal(sectionRef, "[data-spot-card]", { stagger: 0.08 });
 
   return (
     <SurfSection
-      ref={sectionRef}
       data-testid="surf-spots"
       tone="gold"
       className="relative overflow-hidden font-vintage"

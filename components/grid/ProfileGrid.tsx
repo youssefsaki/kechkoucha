@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 
 const pillarRoutes: Partial<Record<string, string>> = {
   Surf: "/surf",
+  Clothes: "/clothes",
 };
 
 export function ProfileGrid() {

@@ -1,5 +1,3 @@
-"use client";
-
 import {
   SurfBlendGrid,
   SurfBlendNoise,
@@ -8,18 +6,13 @@ import {
 } from "@/components/sections/surf/SurfBlend";
 import { SurfContent } from "@/components/sections/surf/SurfContent";
 import { SurfSectionHeader } from "@/components/sections/surf/SurfSectionHeader";
-import { useSurfReveal } from "@/hooks/use-surf-motion";
 import { surfCampServices } from "@/lib/surf-data";
-import { useRef } from "react";
 import { SurfSection } from "./SurfSection";
 
 export function SurfCamp() {
-  const sectionRef = useRef<HTMLElement>(null);
-  useSurfReveal(sectionRef, "[data-camp-card]", { stagger: 0.1 });
 
   return (
     <SurfSection
-      ref={sectionRef}
       data-testid="surf-camp"
       tone="deep"
       className="isolate overflow-hidden font-vintage"

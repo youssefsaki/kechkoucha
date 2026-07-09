@@ -53,10 +53,22 @@ const config: Config = {
           coral: "var(--color-surf-coral)",
           walnut: "var(--color-surf-walnut)",
         },
+        clothes: {
+          plum: "var(--color-clothes-plum)",
+          "plum-deep": "var(--color-clothes-plum-deep)",
+          cream: "var(--color-clothes-cream)",
+          paper: "var(--color-clothes-paper)",
+          bone: "var(--color-clothes-bone)",
+          ink: "var(--color-clothes-ink)",
+          sand: "var(--color-clothes-sand)",
+          rose: "var(--color-clothes-rose)",
+          chalk: "var(--color-clothes-chalk)",
+        },
       },
       maxWidth: {
         profile: "var(--layout-profile-max-width)",
         surf: "var(--layout-surf-max-width)",
+        clothes: "var(--layout-clothes-max-width)",
       },
       spacing: {
         "page-x": "var(--spacing-page-x)",

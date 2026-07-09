@@ -1,5 +1,5 @@
 import { cn } from "@/lib/cn";
-import { forwardRef, type ComponentPropsWithoutRef, type ReactNode } from "react";
+import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
 export type SurfSectionTone =
   | "beige"
@@ -26,20 +26,22 @@ type SurfSectionProps = ComponentPropsWithoutRef<"section"> & {
   className?: string;
 };
 
-export const SurfSection = forwardRef<HTMLElement, SurfSectionProps>(
-  function SurfSection({ children, tone = "beige", className, ...props }, ref) {
-    return (
-      <section
-        ref={ref}
-        className={cn(
-          "relative py-20 sm:py-28",
-          toneClasses[tone],
-          className,
-        )}
-        {...props}
-      >
-        {children}
-      </section>
-    );
-  },
-);
+export function SurfSection({
+  children,
+  tone = "beige",
+  className,
+  ...props
+}: SurfSectionProps) {
+  return (
+    <section
+      className={cn(
+        "relative py-16 sm:py-24 md:py-28",
+        toneClasses[tone],
+        className,
+      )}
+      {...props}
+    >
+      {children}
+    </section>
+  );
+}

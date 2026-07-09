@@ -50,6 +50,31 @@
   --color-surf-coral: #d4896a;
   --color-surf-walnut: #1a140c;
   --layout-surf-max-width: 1200px;
+
+  /* Clothes landing — premium vintage thrift (Vans/Hurley + Clothes tile) */
+  --color-clothes-plum: #351d2b;
+  --color-clothes-plum-deep: #24141e;
+  --color-clothes-cream: #ffe8c7;
+  --color-clothes-paper: #faf7f2;
+  --color-clothes-bone: #efe8dc;
+  --color-clothes-ink: #1c1418;
+  --color-clothes-sand: #c9b89a;
+  --color-clothes-rose: #b87a6a;
+  --color-clothes-chalk: #f3ece2;
+  --layout-clothes-max-width: 1200px;
+}
+
+/* Clothes page theme — plum thrift studio */
+[data-theme="clothes-vintage"] {
+  --color-brand-teal: var(--color-clothes-plum);
+  --color-brand-yellow: var(--color-clothes-cream);
+  --color-background-primary: var(--color-clothes-paper);
+  --color-background-secondary: var(--color-clothes-bone);
+  --color-text-primary: var(--color-clothes-ink);
+  --color-text-secondary: var(--color-clothes-ink);
+  --color-ui-border: #ddd2c4;
+  font-family: var(--font-vintage-body), Georgia, serif;
+  color: var(--color-clothes-ink);
 }
 
 /* Surf page theme — worn paper + sepia ink */
@@ -391,10 +416,84 @@
   }
 
   .kc-surf-marquee-track {
+    /* Compositor-only animation — fixes “non-composited animations” */
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
     animation: kc-surf-marquee 28s linear infinite;
   }
 
   @keyframes kc-surf-marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kc-surf-marquee-track {
+      animation: none;
+    }
+  }
+
+
+  /* —— Clothes vintage thrift —— */
+  [data-theme="clothes-vintage"] .font-display {
+    font-family: var(--font-vintage-display), Impact, sans-serif;
+    letter-spacing: 0.06em;
+  }
+
+  [data-theme="clothes-vintage"] .kc-clothes-grain::before {
+    content: "";
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    opacity: 0.04;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  @media (max-width: 767px) {
+    [data-theme="clothes-vintage"] .kc-clothes-grain::before {
+      display: none !important;
+    }
+
+    .kc-clothes-marquee-track {
+      animation-duration: 42s;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-theme="clothes-vintage"] .kc-clothes-grain::before {
+      display: none;
+    }
+
+    .kc-clothes-marquee-track {
+      animation: none;
+    }
+  }
+
+  .kc-clothes-btn {
+    border: 1px solid var(--color-clothes-cream);
+    transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+  }
+
+  .kc-clothes-btn:hover {
+    opacity: 0.92;
+  }
+
+  .kc-clothes-btn:active {
+    opacity: 0.85;
+  }
+
+  .kc-clothes-marquee-track {
+    animation: kc-clothes-marquee 32s linear infinite;
+  }
+
+  @keyframes kc-clothes-marquee {
     from {
       transform: translateX(0);
     }
@@ -403,9 +502,7 @@
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .kc-surf-marquee-track {
-      animation: none;
-    }
+  .kc-clothes-display-shadow {
+    text-shadow: 0 2px 24px rgba(36, 20, 30, 0.45);
   }
 }

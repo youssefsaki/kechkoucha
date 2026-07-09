@@ -1,5 +1,3 @@
-"use client";
-
 import {
   SurfBlendDisplayText,
   SurfBlendGrid,
@@ -8,10 +6,7 @@ import {
   SurfBlendStack,
 } from "@/components/sections/surf/SurfBlend";
 import { SurfContent } from "@/components/sections/surf/SurfContent";
-import { useSurfReveal } from "@/hooks/use-surf-motion";
-import { cn } from "@/lib/cn";
 import { site } from "@/lib/site";
-import { useRef, useState } from "react";
 import { SurfSection } from "./SurfSection";
 
 const FAQ_ITEMS = [
@@ -37,14 +32,10 @@ const FAQ_ITEMS = [
   },
 ];
 
+/** Server Component — native <details> accordion, zero JS */
 export function SurfFaq() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [open, setOpen] = useState(0);
-  useSurfReveal(sectionRef, "[data-faq-item]", { stagger: 0.05 });
-
   return (
     <SurfSection
-      ref={sectionRef}
       data-testid="surf-faq"
       tone="warm"
       className="relative overflow-hidden font-vintage"
@@ -73,7 +64,6 @@ export function SurfFaq() {
           </h2>
         </div>
 
-        {/* Blendmode-style modular panels */}
         <div className="mx-auto mb-8 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4">
           <SurfBlendPanel
             washClassName="bg-surf-vintage-yellow/40"
@@ -118,44 +108,27 @@ export function SurfFaq() {
         </div>
 
         <div className="mx-auto max-w-2xl divide-y-2 divide-surf-rust/30 border-2 border-surf-rust bg-surf-beige shadow-[6px_6px_0_#2c2416]">
-          {FAQ_ITEMS.map((item, i) => {
-            const isOpen = open === i;
-            return (
-              <div key={item.q} data-faq-item>
-                <button
-                  type="button"
-                  data-testid={`surf-faq-item-${i}`}
-                  aria-expanded={isOpen}
-                  onClick={() => setOpen(isOpen ? -1 : i)}
-                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left hover:bg-surf-warm/70"
-                >
-                  <span className="font-display text-base uppercase text-surf-ink">
-                    {item.q}
-                  </span>
-                  <span
-                    className={cn(
-                      "flex h-8 w-8 shrink-0 items-center justify-center bg-surf-vintage-yellow font-display text-sm text-surf-walnut transition-transform",
-                      isOpen && "rotate-45",
-                    )}
-                  >
-                    +
-                  </span>
-                </button>
-                <div
-                  className={cn(
-                    "grid transition-[grid-template-rows] duration-300",
-                    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
-                  )}
-                >
-                  <div className="overflow-hidden">
-                    <p className="px-6 pb-5 text-sm leading-relaxed text-surf-ink">
-                      {item.a}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+          {FAQ_ITEMS.map((item, i) => (
+            <details
+              key={item.q}
+              data-faq-item
+              data-testid={`surf-faq-item-${i}`}
+              className="group"
+              {...(i === 0 ? { open: true } : {})}
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-left hover:bg-surf-warm/70 [&::-webkit-details-marker]:hidden">
+                <span className="font-display text-base uppercase text-surf-ink">
+                  {item.q}
+                </span>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center bg-surf-vintage-yellow font-display text-sm text-surf-walnut transition-transform group-open:rotate-45">
+                  +
+                </span>
+              </summary>
+              <p className="px-6 pb-5 text-sm leading-relaxed text-surf-ink">
+                {item.a}
+              </p>
+            </details>
+          ))}
         </div>
         <p className="mt-6 text-center font-vintage text-xs font-bold uppercase tracking-wider text-surf-ink">
           {site.email} · {site.phone}

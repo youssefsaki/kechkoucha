@@ -1,5 +1,3 @@
-"use client";
-
 import {
   SurfBlendBlob,
   SurfBlendNoise,
@@ -8,20 +6,15 @@ import {
 } from "@/components/sections/surf/SurfBlend";
 import { SurfContent } from "@/components/sections/surf/SurfContent";
 import { SurfImg } from "@/components/sections/surf/SurfImg";
-import { useSurfReveal } from "@/hooks/use-surf-motion";
 import { surfImages } from "@/lib/surf-data";
 import { site } from "@/lib/site";
-import { useRef } from "react";
 import { SurfSection } from "./SurfSection";
 
 export function SurfRooms() {
-  const sectionRef = useRef<HTMLElement>(null);
-  useSurfReveal(sectionRef, "[data-rooms-content]");
 
   return (
     <SurfSection
       id="rooms"
-      ref={sectionRef}
       data-testid="surf-rooms"
       tone="sage"
       className="overflow-hidden font-vintage"

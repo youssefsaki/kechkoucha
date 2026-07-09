@@ -1,12 +1,18 @@
-import { SurfBelowFold } from "@/components/landing/SurfBelowFold";
-import { SurfMotionBoot } from "@/components/providers/SurfMotionBoot";
+import { SurfAbout } from "@/components/sections/surf/SurfAbout";
+import { SurfActivities } from "@/components/sections/surf/SurfActivities";
+import { SurfBookCta } from "@/components/sections/surf/SurfBookCta";
+import { SurfCamp } from "@/components/sections/surf/SurfCamp";
+import { SurfFaq } from "@/components/sections/surf/SurfFaq";
 import { SurfHero } from "@/components/sections/surf/SurfHero";
 import { SurfNav } from "@/components/sections/surf/SurfNav";
+import { SurfPackages } from "@/components/sections/surf/SurfPackages";
+import { SurfRooms } from "@/components/sections/surf/SurfRooms";
+import { SurfSpots } from "@/components/sections/surf/SurfSpots";
 import { SurfStatsMarquee } from "@/components/sections/surf/SurfStatsMarquee";
 
 /**
- * Server Component shell — hero HTML + image ship without GSAP/Lenis.
- * SurfMotionBoot is a null client island that idle-loads scroll libs.
+ * Fully server-rendered surf page — no GSAP/Lenis/client hydration
+ * on the critical path. Biggest TBT win for Lighthouse mobile.
  */
 export function SurfLandingPage() {
   return (
@@ -19,9 +25,15 @@ export function SurfLandingPage() {
       >
         <SurfHero />
         <SurfStatsMarquee />
-        <SurfBelowFold />
+        <SurfPackages />
+        <SurfAbout />
+        <SurfCamp />
+        <SurfActivities />
+        <SurfSpots />
+        <SurfRooms />
+        <SurfFaq />
+        <SurfBookCta />
       </main>
-      <SurfMotionBoot />
     </>
   );
 }

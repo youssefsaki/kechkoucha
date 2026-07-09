@@ -1,5 +1,3 @@
-"use client";
-
 import {
   SurfBlendDisplayText,
   SurfBlendGrid,
@@ -10,24 +8,19 @@ import {
 import { SurfContent } from "@/components/sections/surf/SurfContent";
 import { SurfImg } from "@/components/sections/surf/SurfImg";
 import { SurfSectionHeader } from "@/components/sections/surf/SurfSectionHeader";
-import { useSurfReveal } from "@/hooks/use-surf-motion";
 import {
   packageBookUrl,
   packagePricing,
   surfPackages,
 } from "@/lib/surf-data";
 import { site } from "@/lib/site";
-import { useRef } from "react";
 import { SurfSection } from "./SurfSection";
 
 export function SurfPackages() {
-  const sectionRef = useRef<HTMLElement>(null);
-  useSurfReveal(sectionRef, "[data-package-card]", { stagger: 0.08 });
 
   return (
     <SurfSection
       id="packages"
-      ref={sectionRef}
       data-testid="surf-packages"
       tone="warm"
       className="kc-surf-section-texture relative overflow-hidden font-vintage"

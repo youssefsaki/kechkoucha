@@ -1,10 +1,7 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import { SurfContent } from "@/components/sections/surf/SurfContent";
 import { site } from "@/lib/site";
-import { useState } from "react";
 
 const LINKS = [
   { href: "#packages", label: "Packages" },
@@ -14,9 +11,8 @@ const LINKS = [
   { href: "#book", label: "Book" },
 ] as const;
 
+/** Server Component — no hydration cost */
 export function SurfNav() {
-  const [open, setOpen] = useState(false);
-
   return (
     <header
       data-testid="surf-nav"
@@ -57,16 +53,30 @@ export function SurfNav() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <button
-            type="button"
-            data-testid="surf-nav-menu"
-            aria-expanded={open}
-            aria-controls="surf-mobile-nav"
-            onClick={() => setOpen((v) => !v)}
-            className="border-2 border-surf-walnut px-2.5 py-1.5 font-display text-xs uppercase tracking-widest text-surf-walnut md:hidden"
-          >
-            {open ? "Close" : "Menu"}
-          </button>
+          <details className="relative md:hidden" data-testid="surf-nav-menu">
+            <summary className="cursor-pointer list-none border-2 border-surf-walnut px-2.5 py-1.5 font-display text-xs uppercase tracking-widest text-surf-walnut [&::-webkit-details-marker]:hidden">
+              Menu
+            </summary>
+            <nav
+              id="surf-mobile-nav"
+              data-testid="surf-nav-mobile"
+              className="absolute right-0 top-full z-50 mt-2 w-52 border-2 border-surf-walnut bg-surf-gold px-3 py-2 shadow-[4px_4px_0_#2c2416]"
+            >
+              <ul className="flex flex-col">
+                {LINKS.map((link) => (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      data-testid={`surf-nav-mobile-${link.label.toLowerCase()}`}
+                      className="block py-2.5 font-display text-sm uppercase tracking-widest text-surf-walnut"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </details>
           <a
             href={site.bookingUrl}
             target="_blank"
@@ -78,29 +88,6 @@ export function SurfNav() {
           </a>
         </div>
       </SurfContent>
-
-      {open ? (
-        <nav
-          id="surf-mobile-nav"
-          data-testid="surf-nav-mobile"
-          className="border-t-2 border-surf-walnut bg-surf-gold px-page-x py-3 md:hidden"
-        >
-          <ul className="mx-auto flex max-w-surf flex-col gap-1">
-            {LINKS.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  data-testid={`surf-nav-mobile-${link.label.toLowerCase()}`}
-                  onClick={() => setOpen(false)}
-                  className="block py-2.5 font-display text-sm uppercase tracking-widest text-surf-walnut"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      ) : null}
     </header>
   );
 }

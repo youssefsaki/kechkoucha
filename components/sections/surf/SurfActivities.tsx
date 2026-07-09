@@ -1,5 +1,3 @@
-"use client";
-
 import {
   SurfBlendStack,
   SurfBlendWash,
@@ -7,25 +5,20 @@ import {
 import { SurfContent } from "@/components/sections/surf/SurfContent";
 import { SurfSectionHeader } from "@/components/sections/surf/SurfSectionHeader";
 import { SurfImg } from "@/components/sections/surf/SurfImg";
-import { useSurfReveal } from "@/hooks/use-surf-motion";
 import { surfActivities } from "@/lib/surf-data";
 import { site, whatsappUrl } from "@/lib/site";
-import { useRef, useState } from "react";
 import { SurfSection } from "./SurfSection";
 
 const INITIAL = 6;
 
+/** Server Component — CSS details for “show all”, no React state */
 export function SurfActivities() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [showAll, setShowAll] = useState(false);
-  useSurfReveal(sectionRef, "[data-activity-card]", { stagger: 0.05 });
-
-  const visible = showAll ? surfActivities : surfActivities.slice(0, INITIAL);
+  const first = surfActivities.slice(0, INITIAL);
+  const rest = surfActivities.slice(INITIAL);
 
   return (
     <SurfSection
       id="activities"
-      ref={sectionRef}
       data-testid="surf-activities"
       tone="olive"
       className="kc-surf-section-texture isolate overflow-hidden font-vintage"
@@ -44,53 +37,32 @@ export function SurfActivities() {
           description="Surf, explore, and experience the Moroccan lifestyle beyond the lineup."
         />
         <div className="mx-auto grid max-w-5xl grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-          {visible.map((activity, i) => (
-            <article
-              key={activity.name}
-              data-activity-card
-              data-testid={`surf-activity-${activity.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
-              className="group overflow-hidden border-2 border-surf-beige/35 bg-surf-walnut/30 transition-transform hover:-translate-y-1"
-            >
-              <SurfBlendStack className="relative aspect-[16/10]">
-                <SurfImg
-                  src={activity.image}
-                  alt={activity.name}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
-                  quality={60}
-                  className="sepia-[0.3] saturate-[0.85] transition-transform duration-300 group-hover:scale-105"
-                />
-                <SurfBlendWash
-                  mode={i % 3 === 0 ? "multiply" : "soft-light"}
-                  className={
-                    i % 3 === 0
-                      ? "bg-surf-vintage-yellow/30"
-                      : "bg-surf-coral/25"
-                  }
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-surf-walnut/85 to-transparent" />
-              </SurfBlendStack>
-              <div className="p-3.5 sm:p-4">
-                <h3 className="font-manic text-base text-surf-gold-light sm:text-lg">
-                  {activity.name}
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-surf-cream">
-                  {activity.desc}
-                </p>
-              </div>
-            </article>
+          {first.map((activity, i) => (
+            <ActivityCard key={activity.name} activity={activity} index={i} />
           ))}
         </div>
-        <div className="mt-8 flex flex-col items-center gap-3 sm:mt-10">
-          {!showAll && surfActivities.length > INITIAL ? (
-            <button
-              type="button"
+
+        {rest.length > 0 ? (
+          <details className="mx-auto mt-4 max-w-5xl group/more">
+            <summary
               data-testid="surf-activities-show-all"
-              onClick={() => setShowAll(true)}
-              className="border-2 border-surf-beige/50 px-6 py-2.5 font-display text-xs uppercase tracking-widest text-surf-cream hover:bg-surf-beige/10"
+              className="mx-auto mb-4 w-fit cursor-pointer list-none border-2 border-surf-beige/50 px-6 py-2.5 text-center font-display text-xs uppercase tracking-widest text-surf-cream hover:bg-surf-beige/10 [&::-webkit-details-marker]:hidden group-open/more:hidden"
             >
               Show all {surfActivities.length} activities
-            </button>
-          ) : null}
+            </summary>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+              {rest.map((activity, i) => (
+                <ActivityCard
+                  key={activity.name}
+                  activity={activity}
+                  index={i + INITIAL}
+                />
+              ))}
+            </div>
+          </details>
+        ) : null}
+
+        <div className="mt-8 flex flex-col items-center gap-3 sm:mt-10">
           <a
             href={whatsappUrl(
               `Hi ${site.name} — I'd like to book an activity in Tamraght: `,
@@ -105,5 +77,46 @@ export function SurfActivities() {
         </div>
       </SurfContent>
     </SurfSection>
+  );
+}
+
+function ActivityCard({
+  activity,
+  index,
+}: {
+  activity: (typeof surfActivities)[number];
+  index: number;
+}) {
+  return (
+    <article
+      data-activity-card
+      data-testid={`surf-activity-${activity.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+      className="group overflow-hidden border-2 border-surf-beige/35 bg-surf-walnut/30 transition-transform hover:-translate-y-1"
+    >
+      <SurfBlendStack className="relative aspect-[16/10]">
+        <SurfImg
+          src={activity.image}
+          alt={activity.name}
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
+          quality={60}
+          className="sepia-[0.3] saturate-[0.85] transition-transform duration-300 group-hover:scale-105"
+        />
+        <SurfBlendWash
+          mode={index % 3 === 0 ? "multiply" : "soft-light"}
+          className={
+            index % 3 === 0 ? "bg-surf-vintage-yellow/30" : "bg-surf-coral/25"
+          }
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-surf-walnut/85 to-transparent" />
+      </SurfBlendStack>
+      <div className="p-3.5 sm:p-4">
+        <h3 className="font-manic text-base text-surf-gold-light sm:text-lg">
+          {activity.name}
+        </h3>
+        <p className="mt-1.5 text-sm leading-relaxed text-surf-cream">
+          {activity.desc}
+        </p>
+      </div>
+    </article>
   );
 }

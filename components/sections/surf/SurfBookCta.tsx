@@ -1,5 +1,3 @@
-"use client";
-
 import {
   SurfBlendGrid,
   SurfBlendNoise,
@@ -7,19 +5,14 @@ import {
   SurfBlendWash,
 } from "@/components/sections/surf/SurfBlend";
 import { SurfContent } from "@/components/sections/surf/SurfContent";
-import { useSurfReveal } from "@/hooks/use-surf-motion";
 import { site, telUrl, whatsappUrl } from "@/lib/site";
-import { useRef } from "react";
 import { SurfSection } from "./SurfSection";
 
 export function SurfBookCta() {
-  const sectionRef = useRef<HTMLElement>(null);
-  useSurfReveal(sectionRef, "[data-book-content]");
 
   return (
     <SurfSection
       id="book"
-      ref={sectionRef}
       data-testid="surf-book-cta"
       tone="slate"
       className="isolate overflow-hidden font-vintage"
