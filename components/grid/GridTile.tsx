@@ -53,9 +53,9 @@ interface TileTheme {
 
 const tileThemes: Record<string, TileTheme> = {
   Surf: {
-    bgClass: "bg-black",
-    doodleColorClass: "text-[#fff4dc]",
-    textClass: "text-[#fff4dc]",
+    bgClass: "bg-surf-walnut",
+    doodleColorClass: "text-surf-cream",
+    textClass: "text-surf-cream",
     hero: {
       kind: "board",
       className:
@@ -71,9 +71,9 @@ const tileThemes: Record<string, TileTheme> = {
     ],
   },
   Clothes: {
-    bgClass: "bg-[#351d2b]",
-    doodleColorClass: "text-[#ffe8c7]",
-    textClass: "text-[#ffe8c7]",
+    bgClass: "bg-surf-rust",
+    doodleColorClass: "text-surf-cream",
+    textClass: "text-surf-cream",
     hero: {
       kind: "hanger",
       className:
@@ -89,9 +89,9 @@ const tileThemes: Record<string, TileTheme> = {
     ],
   },
   Bazzard: {
-    bgClass: "bg-[#123b35]",
-    doodleColorClass: "text-[#ffe8a8]",
-    textClass: "text-[#ffe8a8]",
+    bgClass: "bg-surf-olive",
+    doodleColorClass: "text-surf-gold-light",
+    textClass: "text-surf-gold-light",
     hero: {
       kind: "basket",
       className:
@@ -107,9 +107,9 @@ const tileThemes: Record<string, TileTheme> = {
     ],
   },
   Activities: {
-    bgClass: "bg-[#f6f0df]",
-    doodleColorClass: "text-[#0b3d3a]",
-    textClass: "text-[#0b3d3a]",
+    bgClass: "bg-surf-beige",
+    doodleColorClass: "text-surf-ink",
+    textClass: "text-surf-ink",
     hero: {
       kind: "palm",
       className:
@@ -125,9 +125,9 @@ const tileThemes: Record<string, TileTheme> = {
     ],
   },
   Packages: {
-    bgClass: "bg-[#f5e642]",
-    doodleColorClass: "text-[#0b3d3a]",
-    textClass: "text-[#0b3d3a]",
+    bgClass: "bg-surf-vintage-yellow",
+    doodleColorClass: "text-surf-walnut",
+    textClass: "text-surf-walnut",
     hero: {
       kind: "backpack",
       className:
@@ -143,9 +143,9 @@ const tileThemes: Record<string, TileTheme> = {
     ],
   },
   Trips: {
-    bgClass: "bg-[#0a1d2d]",
-    doodleColorClass: "text-[#f7d070]",
-    textClass: "text-[#f7d070]",
+    bgClass: "bg-surf-deep",
+    doodleColorClass: "text-surf-gold-light",
+    textClass: "text-surf-gold-light",
     hero: {
       kind: "van",
       className:
@@ -161,9 +161,9 @@ const tileThemes: Record<string, TileTheme> = {
     ],
   },
   Sport: {
-    bgClass: "bg-[#101010]",
-    doodleColorClass: "text-[#d9ff64]",
-    textClass: "text-[#d9ff64]",
+    bgClass: "bg-surf-ink",
+    doodleColorClass: "text-surf-coral",
+    textClass: "text-surf-coral",
     hero: {
       kind: "ball",
       className:
@@ -179,9 +179,9 @@ const tileThemes: Record<string, TileTheme> = {
     ],
   },
   Music: {
-    bgClass: "bg-[#281447]",
-    doodleColorClass: "text-[#ffd46b]",
-    textClass: "text-[#ffd46b]",
+    bgClass: "bg-surf-slate",
+    doodleColorClass: "text-surf-gold-light",
+    textClass: "text-surf-gold-light",
     hero: {
       kind: "guitar",
       className:
@@ -197,9 +197,9 @@ const tileThemes: Record<string, TileTheme> = {
     ],
   },
   Kechkoucha: {
-    bgClass: "bg-[#c85a3c]",
-    doodleColorClass: "text-[#fff4dc]",
-    textClass: "text-[#fff4dc]",
+    bgClass: "bg-surf-coral",
+    doodleColorClass: "text-surf-cream",
+    textClass: "text-surf-cream",
     hero: {
       kind: "sun",
       className:
@@ -238,7 +238,7 @@ export function GridTile({
       data-testid={testId}
       aria-label={label}
       onClick={onSelect}
-      className="group relative aspect-square w-full overflow-hidden bg-background-primary font-manic transition duration-200 active:scale-[0.98] hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal"
+      className="group relative aspect-square w-full overflow-hidden bg-surf-beige font-manic transition duration-200 active:scale-[0.98] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surf-gold-light"
     >
       <ThemedTile label={label} labelClass={labelClass} theme={theme} />
     </button>
@@ -258,7 +258,11 @@ function ThemedTile({
     <>
       <div className={cn("absolute inset-0", theme.bgClass)} aria-hidden="true" />
       <div
-        className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0_30%,rgba(0,0,0,0.22)_100%)]"
+        className="absolute inset-0 bg-surf-vintage-yellow/15 mix-blend-multiply"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0_28%,rgba(26,20,12,0.35)_100%)]"
         aria-hidden="true"
       />
       <TileDoodleLayer theme={theme} />
@@ -266,8 +270,7 @@ function ThemedTile({
         <span
           className={cn(
             labelClass,
-            "relative z-10 rounded-full bg-black/65 px-3 py-1.5 text-center text-[#fff4dc] shadow-[0_10px_28px_rgba(0,0,0,0.45)] ring-1 ring-white/25 backdrop-blur-[2px]",
-            "[-webkit-text-stroke:0.25px_rgba(255,255,255,0.45)] [text-shadow:0_2px_10px_rgba(0,0,0,0.85)]",
+            "relative z-10 border-2 border-surf-walnut bg-surf-vintage-yellow px-2.5 py-1 text-center text-surf-walnut shadow-[3px_3px_0_#1a140c] sm:px-3 sm:py-1.5",
           )}
         >
           {label}

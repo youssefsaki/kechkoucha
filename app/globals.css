@@ -90,6 +90,28 @@
   color: var(--color-surf-ink);
 }
 
+/* Home page theme — same vintage zine language as /surf */
+[data-theme="home-vintage"] {
+  --color-brand-teal: var(--color-surf-ink);
+  --color-brand-yellow: var(--color-surf-vintage-yellow);
+  --color-background-primary: var(--color-surf-walnut);
+  --color-background-secondary: var(--color-surf-deep);
+  --color-text-primary: var(--color-surf-cream);
+  --color-text-secondary: var(--color-surf-cream);
+  --color-ui-border: #c4b59a;
+  font-family: var(--font-vintage-body), Georgia, serif;
+  color: var(--color-surf-cream);
+  cursor: url("/cursors/vintage-arrow.svg?v=3") 4 2, auto;
+}
+
+[data-theme="home-vintage"] a,
+[data-theme="home-vintage"] button,
+[data-theme="home-vintage"] [role="button"],
+[data-theme="home-vintage"] summary,
+[data-theme="home-vintage"] label[for] {
+  cursor: url("/cursors/vintage-pointer.svg?v=3") 4 2, pointer;
+}
+
 @media (min-width: 640px) {
   :root {
     --spacing-page-x: 16px;
@@ -196,9 +218,65 @@
     );
   }
 
-  [data-theme="surf-vintage"] .font-display {
+  [data-theme="surf-vintage"] .font-display,
+  [data-theme="home-vintage"] .font-display {
     font-family: var(--font-vintage-display), Impact, sans-serif;
     letter-spacing: 0.05em;
+  }
+
+  [data-theme="home-vintage"] .kc-home-vintage-grain::before {
+    content: "";
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    opacity: 0.04;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  [data-theme="home-vintage"] .kc-surf-vhs-text,
+  [data-theme="home-vintage"] .kc-home-chrome-text {
+    text-shadow:
+      0 1px 0 rgba(255, 248, 235, 0.45),
+      2px 2px 0 var(--color-surf-rust),
+      4px 4px 0 rgba(26, 20, 12, 0.85);
+  }
+
+  /* 80s/90s diagonal stripe bar behind header type */
+  [data-theme="home-vintage"] .kc-home-header-stripes {
+    background: repeating-linear-gradient(
+      -18deg,
+      var(--color-surf-gold-light) 0 10px,
+      var(--color-surf-walnut) 10px 20px,
+      var(--color-surf-rust) 20px 30px
+    );
+  }
+
+  /* Soft sunburst — skate-zine / 90s poster vibe */
+  [data-theme="home-vintage"] .kc-home-sunburst {
+    background: repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      rgba(232, 192, 74, 0.22) 0deg 12deg,
+      transparent 12deg 24deg
+    );
+  }
+
+  @media (max-width: 767px) {
+    [data-theme="home-vintage"] .kc-home-vintage-grain::before,
+    [data-theme="home-vintage"] .kc-surf-scanlines {
+      display: none !important;
+    }
+
+    [data-theme="home-vintage"] .kc-home-sunburst {
+      opacity: 0.25;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-theme="home-vintage"] .kc-home-vintage-grain::before {
+      display: none;
+    }
   }
 
   [data-theme="surf-vintage"] .kc-surf-vintage-grain::before {
