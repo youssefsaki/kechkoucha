@@ -5,28 +5,74 @@ export interface GridPillar {
   label: string;
   variant: GridTileVariant;
   testId: string;
+  /** Per-tile type scale for editorial / hand-placed look */
+  labelSizeClass: string;
 }
 
 export const gridPillars: GridPillar[] = [
-  { id: 1, label: "Surf", variant: "photo", testId: "grid-tile-surf" },
+  {
+    id: 1,
+    label: "Surf",
+    variant: "photo",
+    testId: "grid-tile-surf",
+    labelSizeClass: "text-[clamp(1.55rem,5vw,2.35rem)]",
+  },
   {
     id: 2,
-    label: "Vintage / Clothes",
+    label: "Clothes",
     variant: "postcard",
-    testId: "grid-tile-vintage",
+    testId: "grid-tile-clothes",
+    labelSizeClass: "text-[clamp(1.05rem,3.1vw,1.4rem)]",
   },
-  { id: 3, label: "Trips", variant: "photo", testId: "grid-tile-trips" },
-  { id: 4, label: "Stories", variant: "collage", testId: "grid-tile-stories" },
-  { id: 5, label: "About", variant: "solid", testId: "grid-tile-about" },
-  { id: 6, label: "Gallery", variant: "photo", testId: "grid-tile-gallery" },
-  { id: 7, label: "FAQ", variant: "solid", testId: "grid-tile-faq" },
+  {
+    id: 3,
+    label: "Bazzard",
+    variant: "photo",
+    testId: "grid-tile-bazzard",
+    labelSizeClass: "text-[clamp(1.25rem,3.8vw,1.75rem)]",
+  },
+  {
+    id: 4,
+    label: "Activities",
+    variant: "collage",
+    testId: "grid-tile-activities",
+    labelSizeClass: "text-[clamp(0.88rem,2.4vw,1.05rem)]",
+  },
+  {
+    id: 5,
+    label: "Packages",
+    variant: "solid",
+    testId: "grid-tile-packages",
+    labelSizeClass: "text-[clamp(1.15rem,3.4vw,1.55rem)]",
+  },
+  {
+    id: 6,
+    label: "Trips",
+    variant: "photo",
+    testId: "grid-tile-trips",
+    labelSizeClass: "text-[clamp(1.7rem,5.2vw,2.5rem)]",
+  },
+  {
+    id: 7,
+    label: "Sport",
+    variant: "photo",
+    testId: "grid-tile-sport",
+    labelSizeClass: "text-[clamp(1.35rem,4vw,1.9rem)]",
+  },
   {
     id: 8,
-    label: "Contact",
+    label: "Music",
     variant: "postcard",
-    testId: "grid-tile-contact",
+    testId: "grid-tile-music",
+    labelSizeClass: "text-[clamp(1.45rem,4.2vw,2rem)]",
   },
-  { id: 9, label: "Drop / New", variant: "solid", testId: "grid-tile-drop" },
+  {
+    id: 9,
+    label: "Kechkoucha",
+    variant: "solid",
+    testId: "grid-tile-kechkoucha",
+    labelSizeClass: "text-[clamp(0.92rem,2.6vw,1.15rem)] leading-[1.05]",
+  },
 ];
 
 /** Neutral placeholder tints — no product imagery yet */

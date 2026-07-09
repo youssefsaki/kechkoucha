@@ -1,45 +1,44 @@
 "use client";
 
 import { GridTile } from "@/components/grid/GridTile";
-import { ProfileTabsStub } from "@/components/grid/ProfileTabsStub";
-import { StoryHighlightsStub } from "@/components/grid/StoryHighlightsStub";
-import { gridPillars, placeholderTints } from "@/lib/grid-data";
+import { gridPillars } from "@/lib/grid-data";
 import { site } from "@/lib/site";
+import { useRouter } from "next/navigation";
+
+const pillarRoutes: Partial<Record<string, string>> = {
+  Surf: "/surf",
+};
 
 export function ProfileGrid() {
+  const router = useRouter();
+
   return (
-    <div data-testid="profile-grid" className="pb-8">
-      <header className="py-6 text-center">
+    <div
+      data-testid="profile-grid"
+      className="mx-auto w-full max-w-[min(100%,44rem,calc(100dvh_-_7rem))]"
+    >
+      <header className="pb-4 pt-2 text-center sm:pb-5">
         <h1
           data-testid="profile-name"
-          className="font-headline text-xl font-bold uppercase tracking-tight text-text-primary"
+          className="font-headline text-xl font-bold uppercase tracking-tight text-white drop-shadow sm:text-2xl"
         >
           {site.name}
         </h1>
-        <p
-          data-testid="profile-tagline"
-          className="mt-1 text-xs text-text-secondary/70"
-        >
-          {site.tagline}
-        </p>
       </header>
-
-      <StoryHighlightsStub />
-      <ProfileTabsStub />
 
       <div
         data-testid="profile-grid-tiles"
-        className="mt-1 grid grid-cols-3 gap-grid bg-ui-gridGap"
+        className="grid grid-cols-3 gap-grid overflow-hidden bg-ui-gridGap shadow-[0_24px_70px_rgba(11,61,58,0.14)]"
       >
-        {gridPillars.map((pillar, index) => (
+        {gridPillars.map((pillar) => (
           <GridTile
             key={pillar.id}
             label={pillar.label}
-            variant={pillar.variant}
-            tintClass={placeholderTints[index]}
             testId={pillar.testId}
+            labelSizeClass={pillar.labelSizeClass}
             onSelect={() => {
-              /* Phase 2: navigate to pillar section */
+              const route = pillarRoutes[pillar.label];
+              if (route) router.push(route);
             }}
           />
         ))}

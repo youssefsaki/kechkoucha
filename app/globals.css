@@ -2,6 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Manic loaded via next/font/local — avoid duplicate @font-face fetch */
+
 :root {
   /* Colors — source of truth mirrored from design_guidelines.json */
   --color-background-primary: #ffffff;
@@ -22,6 +24,45 @@
 
   /* Layout */
   --layout-profile-max-width: 470px;
+
+  /* Surf landing — faded 70s surf zine / newsprint palette */
+  --color-surf-gold: #c9a84b;
+  --color-surf-gold-light: #f0d878;
+  --color-surf-sage: #6b705c;
+  --color-surf-deep: #2c2416;
+  --color-surf-slate: #3d5560;
+  --color-surf-sand: #ebe4d6;
+  --color-surf-cream: #fff8eb;
+  --color-surf-ocean: #4a6670;
+  --color-surf-ocean-light: #6b8a94;
+  --color-surf-neon: #c4a035;
+  --color-surf-hot-pink: #c67b5c;
+  --color-surf-neon-cyan: #8b7355;
+  --color-surf-midnight: #2c2416;
+  --color-surf-beige: #f5ead4;
+  --color-surf-olive: #5a5f4c;
+  --color-surf-terracotta: #8b4513;
+  --color-surf-vintage-yellow: #e8c04a;
+  --color-surf-warm: #f7efdc;
+  --color-surf-sage-tint: #ebe4d6;
+  --color-surf-ink: #1f160c;
+  --color-surf-rust: #b85a28;
+  --color-surf-coral: #d4896a;
+  --color-surf-walnut: #1a140c;
+  --layout-surf-max-width: 1200px;
+}
+
+/* Surf page theme — worn paper + sepia ink */
+[data-theme="surf-vintage"] {
+  --color-brand-teal: var(--color-surf-ink);
+  --color-brand-yellow: var(--color-surf-vintage-yellow);
+  --color-background-primary: var(--color-surf-beige);
+  --color-background-secondary: var(--color-surf-warm);
+  --color-text-primary: var(--color-surf-ink);
+  --color-text-secondary: var(--color-surf-ink);
+  --color-ui-border: #c4b59a;
+  font-family: var(--font-vintage-body), Georgia, serif;
+  color: var(--color-surf-ink);
 }
 
 @media (min-width: 640px) {
@@ -33,6 +74,18 @@
 @media (min-width: 1024px) {
   :root {
     --spacing-page-x: 24px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --spacing-page-x: 32px;
+  }
+}
+
+@media (min-width: 1536px) {
+  :root {
+    --spacing-page-x: 48px;
   }
 }
 
@@ -52,5 +105,307 @@
     @apply bg-background-primary text-text-secondary font-headline;
     margin: 0;
     min-height: 100dvh;
+  }
+}
+
+@layer components {
+  .kc-sand-texture {
+    background:
+      radial-gradient(circle at 16% 18%, rgba(255, 255, 255, 0.28) 0 2px, transparent 3px),
+      radial-gradient(circle at 78% 34%, rgba(11, 61, 58, 0.1) 0 1px, transparent 2px),
+      linear-gradient(
+        135deg,
+        var(--color-background-secondary) 0%,
+        var(--color-ui-border) 48%,
+        var(--color-background-primary) 100%
+      );
+  }
+
+  .kc-contour-lines {
+    background:
+      repeating-radial-gradient(
+        ellipse at center,
+        transparent 0 10px,
+        rgba(245, 230, 66, 0.95) 11px 15px,
+        transparent 16px 26px
+      );
+  }
+
+  .kc-contour-lines-dark {
+    background:
+      repeating-radial-gradient(
+        ellipse at center,
+        transparent 0 11px,
+        rgba(11, 61, 58, 0.88) 12px 16px,
+        transparent 17px 28px
+      );
+  }
+
+  .grid-tile-label {
+    font-family: "Manic Alternates", var(--font-manic-alternates), cursive;
+    line-height: 1.12;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    text-transform: none;
+  }
+
+  .kc-surf-gradient-text {
+    background-image: linear-gradient(
+      92deg,
+      var(--color-surf-gold-light) 0%,
+      var(--color-surf-rust) 55%,
+      var(--color-surf-coral) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  [data-theme="surf-vintage"] .kc-surf-gradient-text {
+    filter: none;
+    background-image: linear-gradient(
+      92deg,
+      #ffe08a 0%,
+      #f0d878 40%,
+      #e8c04a 100%
+    );
+  }
+
+  [data-theme="surf-vintage"] .font-display {
+    font-family: var(--font-vintage-display), Impact, sans-serif;
+    letter-spacing: 0.05em;
+  }
+
+  [data-theme="surf-vintage"] .kc-surf-vintage-grain::before {
+    content: "";
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    opacity: 0.035;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Mobile: kill expensive paint layers (noise SVG, blend grids) */
+  @media (max-width: 767px) {
+    [data-theme="surf-vintage"] .kc-surf-vintage-grain::before,
+    .kc-surf-blend-noise,
+    .kc-surf-blend-grid,
+    .kc-contour-lines,
+    .kc-surf-scanlines {
+      display: none !important;
+    }
+
+    .kc-surf-marquee-track {
+      animation-duration: 40s;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-theme="surf-vintage"] .kc-surf-vintage-grain::before {
+      display: none;
+    }
+  }
+
+  .kc-surf-section-texture {
+    background-image:
+      radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.08) 0 1px, transparent 2px),
+      radial-gradient(circle at 72% 68%, rgba(61, 41, 20, 0.06) 0 1px, transparent 2px);
+  }
+
+  [data-theme="surf-vintage"] .kc-surf-retro-card {
+    border: 3px solid var(--color-surf-rust);
+    box-shadow: 5px 5px 0 var(--color-surf-walnut);
+  }
+
+  [data-theme="surf-vintage"] .kc-surf-retro-btn {
+    border: 2px solid var(--color-surf-walnut);
+    box-shadow: 3px 3px 0 var(--color-surf-walnut);
+  }
+
+  [data-theme="surf-vintage"] .kc-surf-retro-btn:hover {
+    box-shadow: 5px 5px 0 var(--color-surf-walnut);
+  }
+
+  [data-theme="surf-vintage"] .kc-surf-stripes {
+    background: repeating-linear-gradient(
+      -12deg,
+      var(--color-surf-gold-light) 0 8px,
+      var(--color-surf-walnut) 8px 16px,
+      var(--color-surf-rust) 16px 24px
+    );
+  }
+
+  [data-theme="surf-vintage"] .kc-surf-sunburst {
+    background:
+      repeating-conic-gradient(
+        from 0deg at 50% 50%,
+        rgba(196, 160, 53, 0.12) 0deg 10deg,
+        transparent 10deg 20deg
+      ),
+      radial-gradient(
+        circle at 50% 120%,
+        rgba(139, 69, 19, 0.2) 0%,
+        transparent 55%
+      );
+  }
+
+  [data-theme="surf-vintage"] .kc-surf-vhs-text {
+    text-shadow:
+      0 1px 0 rgba(255, 248, 235, 0.35),
+      2px 2px 0 var(--color-surf-rust),
+      3px 3px 0 rgba(26, 20, 12, 0.55);
+  }
+
+  /* Wix Studio–style blend-mode layers */
+  .kc-surf-blend-multiply {
+    mix-blend-mode: multiply;
+  }
+
+  .kc-surf-blend-overlay {
+    mix-blend-mode: overlay;
+  }
+
+  .kc-surf-blend-screen {
+    mix-blend-mode: screen;
+  }
+
+  .kc-surf-blend-soft-light {
+    mix-blend-mode: soft-light;
+  }
+
+  .kc-surf-blend-color-burn {
+    mix-blend-mode: color-burn;
+  }
+
+  .kc-surf-blend-difference {
+    mix-blend-mode: difference;
+  }
+
+  .kc-surf-blend-hard-light {
+    mix-blend-mode: hard-light;
+  }
+
+  /* Blendmode-inspired analog noise + blueprint grid */
+  .kc-surf-blend-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    mix-blend-mode: overlay;
+  }
+
+  .kc-surf-blend-grid {
+    background-image:
+      linear-gradient(rgba(44, 36, 22, 0.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(44, 36, 22, 0.12) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  [data-theme="surf-vintage"] .kc-surf-blend-grid {
+    background-image:
+      linear-gradient(rgba(196, 160, 53, 0.22) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(196, 160, 53, 0.18) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .kc-surf-retro-card {
+    border: 3px solid var(--color-surf-gold);
+    box-shadow: 6px 6px 0 var(--color-surf-deep);
+  }
+
+  .kc-surf-retro-btn {
+    border: 2px solid var(--color-surf-deep);
+    box-shadow: 4px 4px 0 var(--color-surf-deep);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .kc-surf-retro-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--color-surf-deep);
+  }
+
+  .kc-surf-retro-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--color-surf-deep);
+  }
+
+  .kc-surf-stripes {
+    background: repeating-linear-gradient(
+      -12deg,
+      var(--color-surf-gold-light) 0 8px,
+      var(--color-surf-deep) 8px 16px,
+      var(--color-surf-hot-pink) 16px 24px
+    );
+  }
+
+  .kc-surf-sunburst {
+    background:
+      repeating-conic-gradient(
+        from 0deg at 50% 50%,
+        rgba(235, 211, 91, 0.14) 0deg 10deg,
+        transparent 10deg 20deg
+      ),
+      radial-gradient(
+        circle at 50% 120%,
+        rgba(235, 211, 91, 0.25) 0%,
+        transparent 55%
+      );
+  }
+
+  .kc-surf-vhs-text {
+    text-shadow:
+      2px 2px 0 var(--color-surf-hot-pink),
+      -1px -1px 0 var(--color-surf-neon-cyan);
+  }
+
+  /* default retro-card/btn/stripes kept for non-surf pages */
+
+  [data-theme="surf-vintage"] .kc-contour-lines {
+    background:
+      repeating-radial-gradient(
+        ellipse at center,
+        transparent 0 10px,
+        rgba(196, 160, 53, 0.45) 11px 15px,
+        transparent 16px 26px
+      );
+  }
+
+  [data-theme="surf-vintage"] .kc-contour-lines-dark {
+    background:
+      repeating-radial-gradient(
+        ellipse at center,
+        transparent 0 11px,
+        rgba(156, 127, 67, 0.65) 12px 16px,
+        transparent 17px 28px
+      );
+  }
+
+  .kc-surf-scanlines {
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.03) 2px,
+      rgba(0, 0, 0, 0.03) 4px
+    );
+  }
+
+  .kc-surf-marquee-track {
+    animation: kc-surf-marquee 28s linear infinite;
+  }
+
+  @keyframes kc-surf-marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kc-surf-marquee-track {
+      animation: none;
+    }
   }
 }
