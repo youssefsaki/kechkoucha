@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   SurfBlendBlob,
   SurfBlendNoise,
@@ -6,12 +7,11 @@ import {
 } from "@/components/sections/surf/SurfBlend";
 import { SurfContent } from "@/components/sections/surf/SurfContent";
 import { SurfImg } from "@/components/sections/surf/SurfImg";
+import { RoomBookButton } from "@/components/sections/rooms/RoomBookButton";
 import { surfImages } from "@/lib/surf-data";
-import { site } from "@/lib/site";
 import { SurfSection } from "./SurfSection";
 
 export function SurfRooms() {
-
   return (
     <SurfSection
       id="rooms"
@@ -34,14 +34,17 @@ export function SurfRooms() {
           <div className="relative min-h-[240px] aspect-[4/3] md:aspect-auto md:min-h-full">
             <SurfBlendStack className="absolute inset-0">
               <SurfImg
-                src={surfImages.spots.tamraght}
-                alt="Kechekoucha rooms in Tamraght with ocean views"
+                src={surfImages.rooms.bedroom}
+                alt="Private twin bedroom in Tamraght with sea-facing window"
                 sizes="(max-width: 768px) 100vw, 50vw"
                 quality={68}
                 className="sepia-[0.35] saturate-[0.85] contrast-[1.05]"
               />
               <SurfBlendWash className="bg-surf-olive/40" mode="multiply" />
-              <SurfBlendWash className="bg-surf-vintage-yellow/25" mode="soft-light" />
+              <SurfBlendWash
+                className="bg-surf-vintage-yellow/25"
+                mode="soft-light"
+              />
               <SurfBlendBlob
                 mode="screen"
                 className="-right-[20%] -top-[15%] h-[50%] w-[50%] bg-surf-coral/35"
@@ -62,18 +65,24 @@ export function SurfRooms() {
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-surf-ink sm:text-base">
                 Comfort, sea views, and Moroccan charm — just minutes from the
-                beach. Cozy private rooms with shared spaces, a large terrace, and
-                stunning ocean views. Perfect for surfers and travelers.
+                beach. Cozy private rooms with shared spaces, a large terrace,
+                and stunning ocean views.
               </p>
-              <a
-                href={`${site.liveSiteUrl}best-rooms-booking-in-tamraght/`}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-testid="surf-rooms-explore"
-                className="mt-6 inline-flex kc-surf-retro-btn bg-surf-vintage-yellow px-7 py-3.5 font-display text-sm uppercase tracking-widest text-surf-walnut"
-              >
-                Explore rooms
-              </a>
+              <div className="mt-6 flex flex-col gap-2 sm:flex-row">
+                <RoomBookButton
+                  data-testid="surf-rooms-book"
+                  className="kc-surf-retro-btn bg-surf-walnut px-7 py-3.5 font-display text-sm uppercase tracking-widest text-surf-gold-light"
+                >
+                  Book your room
+                </RoomBookButton>
+                <Link
+                  href="/rooms"
+                  data-testid="surf-rooms-explore"
+                  className="inline-flex items-center justify-center border-2 border-surf-rust bg-surf-vintage-yellow px-7 py-3.5 font-display text-sm uppercase tracking-widest text-surf-walnut hover:bg-surf-gold-light/40"
+                >
+                  Explore rooms
+                </Link>
+              </div>
             </div>
           </div>
         </div>

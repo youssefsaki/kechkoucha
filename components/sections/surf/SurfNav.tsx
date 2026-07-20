@@ -4,13 +4,18 @@ import { SurfAnchorLink } from "@/components/sections/surf/SurfAnchorLink";
 import { SurfContent } from "@/components/sections/surf/SurfContent";
 import { site } from "@/lib/site";
 
-const LINKS = [
+const ANCHOR_LINKS = [
   { href: "#packages", label: "Packages" },
   { href: "#about", label: "About" },
   { href: "#activities", label: "Activities" },
-  { href: "#rooms", label: "Rooms" },
   { href: "#book", label: "Book" },
 ] as const;
+
+const navLinkClass =
+  "border-r border-surf-walnut/25 pr-3 font-display text-sm uppercase tracking-widest text-surf-walnut last:border-0 hover:text-surf-rust";
+
+const mobileLinkClass =
+  "block py-2.5 font-display text-sm uppercase tracking-widest text-surf-walnut";
 
 /** Mostly server — only anchor clicks hydrate via SurfAnchorLink */
 export function SurfNav() {
@@ -41,16 +46,30 @@ export function SurfNav() {
           className="hidden flex-1 items-center justify-center gap-3 md:flex"
           aria-label="Surf page"
         >
-          {LINKS.map((link) => (
+          {ANCHOR_LINKS.slice(0, 3).map((link) => (
             <SurfAnchorLink
               key={link.href}
               href={link.href}
               data-testid={`surf-nav-${link.label.toLowerCase()}`}
-              className="border-r border-surf-walnut/25 pr-3 font-display text-sm uppercase tracking-widest text-surf-walnut last:border-0 hover:text-surf-rust"
+              className={navLinkClass}
             >
               {link.label}
             </SurfAnchorLink>
           ))}
+          <Link
+            href="/rooms"
+            data-testid="surf-nav-rooms"
+            className={navLinkClass}
+          >
+            Rooms
+          </Link>
+          <SurfAnchorLink
+            href="#book"
+            data-testid="surf-nav-book-anchor"
+            className={navLinkClass}
+          >
+            Book
+          </SurfAnchorLink>
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
@@ -64,17 +83,35 @@ export function SurfNav() {
               className="absolute right-0 top-full z-50 mt-2 w-52 border-2 border-surf-walnut bg-surf-gold px-3 py-2 shadow-[4px_4px_0_#2c2416]"
             >
               <ul className="flex flex-col">
-                {LINKS.map((link) => (
+                {ANCHOR_LINKS.slice(0, 3).map((link) => (
                   <li key={link.href}>
                     <SurfAnchorLink
                       href={link.href}
                       data-testid={`surf-nav-mobile-${link.label.toLowerCase()}`}
-                      className="block py-2.5 font-display text-sm uppercase tracking-widest text-surf-walnut"
+                      className={mobileLinkClass}
                     >
                       {link.label}
                     </SurfAnchorLink>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    href="/rooms"
+                    data-testid="surf-nav-mobile-rooms"
+                    className={mobileLinkClass}
+                  >
+                    Rooms
+                  </Link>
+                </li>
+                <li>
+                  <SurfAnchorLink
+                    href="#book"
+                    data-testid="surf-nav-mobile-book"
+                    className={mobileLinkClass}
+                  >
+                    Book
+                  </SurfAnchorLink>
+                </li>
               </ul>
             </nav>
           </details>

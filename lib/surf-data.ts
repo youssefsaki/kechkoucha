@@ -16,6 +16,19 @@ export const surfImages = {
     taghazout: "/images/surf/spot-taghazout.jpg",
     devilsRock: "/images/surf/spot-devils-rock.jpg",
   },
+  /** Sourced from kechekouchasurf.com/best-rooms-booking-in-tamraght/ */
+  rooms: {
+    bedroom: "/images/surf/rooms/get02.jpeg",
+    kitchen: "/images/surf/rooms/get01.jpeg",
+    kitchenWide: "/images/surf/rooms/get06.jpeg",
+    living: "/images/surf/rooms/get03.jpeg",
+    terrace: "/images/surf/rooms/get04.jpeg",
+    common: "/images/surf/rooms/get05.jpeg",
+    exterior: "/images/surf/rooms/get07.jpeg",
+    hallway: "/images/surf/rooms/get08.jpeg",
+    detail: "/images/surf/rooms/get09.jpeg",
+    view: "/images/surf/rooms/get10.jpg",
+  },
 } as const;
 
 /** Published on kechekouchasurf.com — verify before changing */
@@ -210,6 +223,101 @@ export const surfStats = [
   "Local instructors",
 ] as const;
 
+/** Published on kechekouchasurf.com/best-rooms-booking-in-tamraght/ */
+export const surfRoom = {
+  title: "Private Room in the Heart of Tamraght",
+  subtitle: "Experience comfort & serenity by the sea",
+  body: "Our private room in Tamraght offers the perfect blend of peace, convenience, and local charm. Located on the top floor of a quiet building, it provides breathtaking sea views and easy access to the beach, shops, and restaurants.",
+  amenities: [
+    "Spacious bedroom with a window overlooking the sea",
+    "Large shared kitchen with all necessary appliances",
+    "Washing machine for your convenience",
+    "Cozy shared common spaces",
+    "Large terrace for dining, relaxing, sunbathing, or yoga",
+    "High-speed Wi-Fi",
+  ],
+  details: [
+    { label: "Location", value: "Tamraght, Souss-Massa, Morocco" },
+    { label: "Type", value: "Private room in a shared apartment" },
+    { label: "Beds", value: "2 beds" },
+    { label: "Bathroom", value: "Shared" },
+    { label: "Max guests", value: "2" },
+  ],
+  highlights: [
+    { title: "Beach access", body: "Just minutes away" },
+    {
+      title: "Amazing location",
+      body: "Surrounded by local markets, cafes, and restaurants",
+    },
+    {
+      title: "Friendly host",
+      body: "Khalid — surf instructor with years of hosting experience",
+    },
+    {
+      title: "Terrace sunsets",
+      body: "Moroccan sunsets with ocean views",
+    },
+  ],
+  gallery: [
+    {
+      src: surfImages.rooms.bedroom,
+      alt: "Private twin bedroom with wooden headboards and sea-facing window",
+      tall: false,
+    },
+    {
+      src: surfImages.rooms.kitchen,
+      alt: "Shared kitchen and blue dining table in the Tamraght apartment",
+      tall: false,
+    },
+    {
+      src: surfImages.rooms.hallway,
+      alt: "Moroccan-style hallway with lantern lighting and striped textiles",
+      tall: true,
+    },
+    {
+      src: surfImages.rooms.view,
+      alt: "Ocean and rooftop view from the Tamraght stay",
+      tall: true,
+    },
+    {
+      src: surfImages.rooms.living,
+      alt: "Shared common living space for guests",
+      tall: false,
+    },
+    {
+      src: surfImages.rooms.terrace,
+      alt: "Large terrace for dining, sunbathing, and yoga",
+      tall: false,
+    },
+    {
+      src: surfImages.rooms.common,
+      alt: "Bright common area in the Kechekoucha stay",
+      tall: false,
+    },
+    {
+      src: surfImages.rooms.kitchenWide,
+      alt: "Fully equipped shared kitchen with washing machine",
+      tall: false,
+    },
+    {
+      src: surfImages.rooms.detail,
+      alt: "Interior detail from the private room stay",
+      tall: true,
+    },
+    {
+      src: surfImages.rooms.exterior,
+      alt: "Exterior and neighborhood feel of the Tamraght stay",
+      tall: false,
+    },
+  ],
+  whatsappMessage:
+    "Hi Kechekoucha — I'd like to book the private room in Tamraght. My dates: ",
+} as const;
+
 export function packageBookUrl(pkg: SurfPackage) {
   return whatsappUrl(pkg.whatsappMessage);
+}
+
+export function roomBookUrl() {
+  return whatsappUrl(surfRoom.whatsappMessage);
 }
